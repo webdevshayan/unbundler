@@ -36,7 +36,7 @@ npm run build && npm start
 
 1. **Resolve & fetch** — `src/lib/npm-registry.ts`. URLs are *constructed* from a zod-validated
    package name; the client never accepts a URL as input. Allowlist is hardcoded to
-   `https://registry.npmjs.org` (jsdelivr/unpkg/anything else rejected — including tarball URLs that
+   `https://registry.npmjs.org` (jsdelivr/unpkg/anything else rejected, including tarball URLs that
    a manifest tries to point elsewhere). 15s timeout, 20MB download cap enforced on content-length
    *and* mid-stream, streaming gzip inflation with an 80MB decompressed cap (gzip-bomb guard),
    2MB per-file and 25MB total extraction caps.
@@ -48,14 +48,14 @@ npm run build && npm start
    (`src/lib/analyzer-worker.ts`, compiled to `worker-dist/analyzer.worker.mjs` by
    `scripts/build-analyzer-worker.mjs` at build time). The package's JS is **text** that esbuild
    parses and bundles into an in-memory virtual file system. There is no `eval`, no `vm`, no
-   `Function`, no child process of ours, no network code in the analyzer, and no `npm install` —
+   `Function`, no child process of ours, no network code in the analyzer, and no `npm install`,
    so `preinstall`/`postinstall` lifecycle scripts are inert data, forever.
    *Honesty note:* `worker_threads` cannot technically revoke network access from a worker; the
    guarantee is structural (zero network code on that path) plus esbuild's own sandboxed bundling
    process. The inline fallback (used if the worker can't spawn) runs the identical parse-only code.
    The escape test in `tests/sandbox.test.ts` proves it: a fixture with a `preinstall` that writes a
    PWNED file plus a top-level `globalThis.PWNED = true; require('child_process')` produces a full
-   size report, no file, and an untouched global — through both paths.
+   size report, no file, and an untouched global, through both paths.
 4. **Measure** — every number is a real esbuild bundle (`bundle:true, minify:true, treeShaking:true`,
    the package's own runtime deps kept `external`), gzipped at level 9 with `node:zlib`. Named
    exports are detected from the esbuild metafile of a re-exporting entry; each is bundled in
@@ -88,7 +88,7 @@ first `x-forwarded-for` hop). See limitations below for what that means across m
 ## Honest limitations
 
 - **Measured vs estimated.** Every byte figure is a real esbuild bundle of an isolated import
-  ("measured"). The simulator's total is *additive* — real bundles may share code between exports —
+  ("measured"). The simulator's total is *additive* — real bundles may share code between exports,
   so treat the sum as an upper bound and the largest single item as a floor. The report page and
   every report card say so.
 - **Treemap weights** are pre-minification source bytes from the esbuild metafile: proportions, not
