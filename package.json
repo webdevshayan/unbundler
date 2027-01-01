@@ -2,7 +2,7 @@
   "name": "unbundler",
   "version": "0.1.0",
   "private": true,
-  "description": "npm package weight visualizer with a tree-shaking simulator — ranks what actually costs users milliseconds.",
+  "description": "npm package weight visualizer with a tree-shaking simulator \u2014 ranks what actually costs users milliseconds.",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -37,5 +37,6 @@
     "tailwindcss": "^4.1.0",
     "typescript": "~5.9.0",
     "vitest": "^3.0.0"
-  }
+  },
+  "author": "Shayan Ali <webdevshayan@gmail.com>"
 }
