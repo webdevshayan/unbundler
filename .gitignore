@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.db-journal
+*.sqlite
+worker-dist
+.vercel
+*.tsbuildinfo
+next-env.d.ts

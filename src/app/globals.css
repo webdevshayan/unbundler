@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-rose: var(--rose);
+  --font-display: Georgia, "Iowan Old Style", "Times New Roman", Times, serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+/* Porcelain light field / deep warm ink dark field. */
+:root {
+  --paper: #faf7f2;
+  --ink: #1c1917;
+  --muted: #6b6259;
+  --line: #e4ddd2;
+  --card: #fffdf9;
+  --accent: #f59e0b;
+  --on-accent: #1c1917;
+  --rose: #9f4a5e;
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #171412;
+  --ink: #f3eee6;
+  --muted: #a39a8e;
+  --line: #2e2823;
+  --card: #201c18;
+  --accent: #f59e0b;
+  --on-accent: #171412;
+  --rose: #cf8496;
+  color-scheme: dark;
+}
+
+@utility micro {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+@utility card-surface {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  box-shadow: 0 12px 40px -16px rgba(28, 25, 23, 0.18);
+}
+
+@utility display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Number inputs / checkboxes keep the poster language */
+input[type="checkbox"] {
+  accent-color: var(--accent);
+}
