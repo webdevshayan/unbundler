@@ -1,0 +1,23 @@
+# unbundler
+
+unbundler measures what an npm package actually costs your bundle. Paste a
+package name (or upload a package.json) and it reports the full minified
+bundle, the gzip delta, a module treemap, and a tree-shaking simulator that
+ranks `import P from 'pkg'` vs `import { X } from 'pkg'` vs `import * as P`
+vs individual named exports. Every number comes from a real esbuild bundle.
+
+Package code is never executed and never installed: the analyzer fetches
+tarballs from registry.npmjs.org only, parses them, and bundles the text
+in memory. No eval, no npm install, no lifecycle scripts.
+
+Live site: https://unbundler.vercel.app
+
+## Key links
+
+- Analyzer (home): https://unbundler.vercel.app/
+- Pricing: https://unbundler.vercel.app/pricing
+- Shared reports live under https://unbundler.vercel.app/a/{slug}
+- Analyze API: POST https://unbundler.vercel.app/api/analyze with JSON
+  `{ "package_name": "lodash-es", "version": "^7.0.0" }`
+- Report API: GET https://unbundler.vercel.app/api/report/{slug}
+- Source: https://github.com/webdevshayan/unbundler

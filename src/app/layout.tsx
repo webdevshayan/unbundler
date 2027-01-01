@@ -9,6 +9,26 @@ export const metadata: Metadata = {
     "Paste an npm package, see what actually costs users milliseconds: bundle sizes, gzip deltas, a module treemap and a tree-shaking simulator. Analysis is parse-only — package code is never executed.",
 };
 
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: "unbundler",
+      url: "https://unbundler.vercel.app",
+      description:
+        "Paste an npm package and see what actually costs users milliseconds: bundle sizes, gzip deltas, a module treemap and a tree-shaking simulator.",
+    },
+    {
+      "@type": "SoftwareApplication",
+      name: "unbundler",
+      url: "https://unbundler.vercel.app",
+      description:
+        "npm package weight, measured: real esbuild bundles per import pattern, parse-only, package code never executed.",
+    },
+  ],
+};
+
 const themeScript = `
 (function () {
   try {
@@ -23,6 +43,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="min-h-screen">
