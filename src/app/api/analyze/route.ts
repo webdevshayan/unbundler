@@ -115,6 +115,12 @@ export async function POST(request: Request) {
     }
     const message = error instanceof Error ? error.message : "analysis failed";
     const isNotFound = /\(HTTP 404\)|no version of|has no versions/.test(message);
-    return NextResponse.json({ error: message }, { status: isNotFound ? 404 : 502 });
+    // Raw upstream/internal error text stays in server logs; callers get a
+    // generic message only.
+    console.error("[analyze] pipeline failure:", message);
+    return NextResponse.json(
+      { error: isNotFound ? "package or version not found" : "analysis failed" },
+      { status: isNotFound ? 404 : 502 },
+    );
   }
 }
